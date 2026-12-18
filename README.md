@@ -1,21 +1,21 @@
 # Language Transfer Italian Player
 
-Offline-first iPhone web app for numbered Italian audio tracks. The app shell is cached by a service worker. Imported audio is stored in IndexedDB on the iPhone; playback positions and preferences use local storage.
+An offline first iPhone web app for listening to numbered Language Transfer Italian audio tracks. The app shell and transcript based prompt timestamps are cached for offline use. Imported MP3/M4A audio and playback progress are stored locally on the iPhone.
 
-## Files
+## Automatic prompt pauses
 
-- `index.html`, `styles.css`, `app.js`: app interface and player.
-- `sw.js`, `manifest.webmanifest`: offline shell and Home Screen metadata.
-- When enabled, the player analyzes the playing audio and pauses after an adjustable low-volume delay from 0.3 to 4 seconds in 0.1-second steps; it then listens for the learner to speak and resumes after detected speech ends. Manual pause markers remain available. A marker backup can be exported from Settings.
+The included `pausepoints.json` file contains candidate timestamps for learner response prompts in lessons 1–45. These are generated on Windows from the volunteer transcript and local audio alignment. The full transcript and speech model are not included in the app. Because transcripts can be imperfect, check the pauses while listening; you can add or remove personal markers and shift all built in cues in Settings with “Pause timing adjustment”.
+
+At a cue the player pauses. If microphone listening is enabled, it detects the learner speaking and resumes after the configured silence interval. Microphone processing stays in the browser on the iPhone; speech is not recorded or sent. Automatic prompt pauses and microphone listening can be disabled separately. A manual resume button is always available at a pause.
 
 ## Local development
 
-Run `py -m http.server 8000` from this folder and open `http://localhost:8000` on the Windows laptop. Microphone access requires a secure origin, so test on iPhone only after serving from HTTPS. The production app does not load external fonts, libraries, APIs, or media.
+Run `py -m http.server 8000` from this folder and open `http://localhost:8000` on the laptop to inspect the interface. Microphone access requires HTTPS on the iPhone. The production app does not load external fonts, libraries, APIs, or media.
 
-## iPhone setup constraints
+## Install on iPhone
 
-To add this web app to the iPhone Home Screen, publish the static files to an HTTPS origin, open that origin in Safari on the phone, choose Share → Add to Home Screen, open the installed app once online to cache the app shell, and then import MP3/M4A files using the Files picker. Once cached and imported, normal use needs no network or laptop.
+Publish the static files to an HTTPS origin, open it in Safari on the iPhone, choose Share → Add to Home Screen, then open the installed app once while online so the service worker can cache the app shell and `pausepoints.json`. Import the MP3/M4A files using the Files picker. The audio stays in iPhone storage; normal playback and cue use then work offline without the laptop.
 
-This is a web app, not an App Store native binary. iOS controls web app storage; the app requests persistent storage where supported, but the user should retain the original audio files as a backup. Audio silence and microphone detection are intended for use while the app is foregrounded and may be interrupted by calls or OS audio routing. Keep headphones connected to reduce the lesson audio triggering the microphone detector.
+iOS manages web app storage and microphone behavior. The app requests persistent storage where supported, but keep the source audio files as a backup. Microphone silence detection requires the app to remain in the foreground and can be interrupted by calls or audio routing. Headphones help prevent the lesson audio from triggering the microphone detector.
 
-The current 45 tracks appear as “Lesson 1” through “Lesson 45”. Their original filenames are retained in the local database. The one-second low-volume rule is intentionally broad and will also pause at short gaps between phrases; adjust it in Settings or turn it off if it interrupts too often.
+Tracks appear as “Lesson 1” through “Lesson 45”; original filenames are retained in the local database. Playback speed, progress, silence duration, and cue timing adjustment are saved locally.
