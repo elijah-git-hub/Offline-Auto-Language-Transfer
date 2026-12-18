@@ -6,7 +6,7 @@ Offline-first iPhone web app for numbered Italian audio tracks. The app shell is
 
 - `index.html`, `styles.css`, `app.js`: app interface and player.
 - `sw.js`, `manifest.webmanifest`: offline shell and Home Screen metadata.
-- When enabled, the player analyzes the playing audio and pauses after one second of low volume; it then listens for the learner to speak and resumes after detected speech ends. Manual pause markers remain available. A marker backup can be exported from Settings.
+- When enabled, the player analyzes the playing audio and pauses after an adjustable low-volume delay from 0.3 to 4 seconds in 0.1-second steps; it then listens for the learner to speak and resumes after detected speech ends. Manual pause markers remain available. A marker backup can be exported from Settings.
 
 ## Local development
 
