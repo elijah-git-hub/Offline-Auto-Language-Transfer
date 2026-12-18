@@ -4,7 +4,7 @@ An offline first iPhone web app for listening to numbered Language Transfer Ital
 
 ## Automatic prompt pauses
 
-The included `pausepoints.json` file contains candidate timestamps for learner response prompts in lessons 1–45. These are generated on Windows from the volunteer transcript and local audio alignment. The full transcript and speech model are not included in the app. Because transcripts can be imperfect, check the pauses while listening; you can add or remove personal markers and shift all built in cues in Settings with “Pause timing adjustment”.
+The included `pausepoints.js` file contains candidate timestamps for learner response prompts in lessons 1–45. The data is loaded as a local script so it works both from a web host and when `index.html` is opened directly from a folder. The cues are generated on Windows from the volunteer transcript and local audio alignment. The full transcript and speech model are not included in the app. Because transcripts can be imperfect, check the pauses while listening; you can add or remove personal markers and shift all built in cues in Settings with “Pause timing adjustment”.
 
 At a cue the player pauses. If microphone listening is enabled, it detects the learner speaking and resumes after the configured silence interval. Microphone processing stays in the browser on the iPhone; speech is not recorded or sent. Automatic prompt pauses and microphone listening can be disabled separately. A manual resume button is always available at a pause.
 
