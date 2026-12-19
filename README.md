@@ -14,8 +14,8 @@ Run `py -m http.server 8000` from this folder and open `http://localhost:8000` o
 
 ## Install on iPhone
 
-Publish the static files to an HTTPS origin, open it in Safari on the iPhone, choose Share → Add to Home Screen, then open the installed app once while online so the service worker can cache the app shell and `pausepoints.json`. Import the MP3/M4A files using the Files picker. The audio stays in iPhone storage; normal playback and cue use then work offline without the laptop.
+Publish the static files to an HTTPS origin, open it in Safari on the iPhone, choose Share → Add to Home Screen, then open the installed app once while online so the service worker can cache the app shell and `pausepoints.js`. Import the MP3/M4A files using the Files picker. The audio stays in iPhone storage; normal playback and cue use then work offline without the laptop.
 
 iOS manages web app storage and microphone behavior. The app requests persistent storage where supported, but keep the source audio files as a backup. Microphone silence detection requires the app to remain in the foreground and can be interrupted by calls or audio routing. Headphones help prevent the lesson audio from triggering the microphone detector.
 
-Tracks appear as “Lesson 1” through “Lesson 45”; original filenames are retained in the local database. Playback speed, progress, silence duration, and cue timing adjustment are saved locally.
+Tracks appear as “Lesson 1” through “Lesson 45”; original filenames are retained in the local database. Progress lists cumulative listening time and completed full listens per lesson and overall. Lessons start at 0:00 whenever selected or when the app is reopened; the last selected lesson opens automatically. Progress can be cleared for selected lessons or all lessons without removing imported audio.
